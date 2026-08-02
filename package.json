@@ -1,0 +1,20 @@
+{
+  "name": "quickdraw",
+  "private": true,
+  "packageManager": "bun@1.3.14",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "dev": "bun --filter @quickdraw/server --filter @quickdraw/client dev",
+    "dev:server": "bun --filter @quickdraw/server dev",
+    "dev:client": "bun --filter @quickdraw/client dev",
+    "build": "bun --filter '*' build",
+    "typecheck": "bun --filter '*' typecheck",
+    "test": "bun run test:unit && bun run test:e2e",
+    "test:unit": "bun test packages/shared packages/server && bun --filter @quickdraw/client test",
+    "test:e2e": "bun test tests/e2e",
+    "validate": "bun run typecheck && bun run test && bun run build && openspec validate build-single-session-drawing-game --type change --strict --no-interactive"
+  },
+  "devDependencies": {
+    "playwright-core": "latest"
+  }
+}
